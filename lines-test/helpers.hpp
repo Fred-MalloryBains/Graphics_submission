@@ -5,6 +5,8 @@
 
 #include <cstddef>
 
+#include <cstring>
+
 #include "../draw2d/forward.hpp"
 
 std::size_t max_row_pixel_count( Surface const& );

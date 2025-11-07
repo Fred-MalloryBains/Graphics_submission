@@ -127,10 +127,13 @@ void draw_clip_line_solid( Surface& aSurface, Vec2f aBegin, Vec2f aEnd, ColorU8_
 	int x1 = std::round(aEnd.x);	
 	int y1 = std::round(aEnd.y);
 
+	int width = aSurface.get_width();
+	int height = aSurface.get_height();
+
 	//special case: single point
 	if (x0 == x1 && y0 == y1) {
-		if (x0 >= 0 && x0 < static_cast<int>(aSurface.get_width()) && 
-		    y0 >= 0 && y0 < static_cast<int>(aSurface.get_height())) {
+		if (x0 >= 0 && x0 < width && 
+		    y0 >= 0 && y0 < height) {
 			aSurface.set_pixel_srgb(x0, y0, aColor);
 		}
 		return;
@@ -148,7 +151,7 @@ void draw_clip_line_solid( Surface& aSurface, Vec2f aBegin, Vec2f aEnd, ColorU8_
 	if (abs_gradient) { //the line is more horizontal than vertical
 		int y = y0;
 		for (int x = x0;; x += step_x) {
-			if (x < aSurface.get_width() && y < aSurface.get_height() && x >= 0 && y >= 0){
+			if (x < width && y < height && x >= 0 && y >= 0){
 				aSurface.set_pixel_srgb(x, y, aColor);
 			}
 			if (x == x1) break;
