@@ -165,7 +165,7 @@ void draw_clip_line_solid( Surface& aSurface, Vec2f aBegin, Vec2f aEnd, ColorU8_
 	else { 
 		int x = x0;
 		for (int y = y0;; y += step_y) {
-			if (x < aSurface.get_width() && y < aSurface.get_height() && x >= 0 && y >= 0){
+			if (x < width && y < height && x >= 0 && y >= 0){
 				aSurface.set_pixel_srgb(x, y, aColor);
 			}
 			if (y == y1) break;

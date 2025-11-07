@@ -36,7 +36,7 @@ void draw_ex_line_solid(SurfaceEx& surf, Vec2f aBegin, Vec2f aEnd, ColorU8_sRGB 
         int px = (int)std::round(x);
         int py = (int)std::round(y);
         if (px >= 0 && py >= 0 &&
-            px < surf.get_width() && py < surf.get_height()) {
+            px < static_cast<int>(surf.get_width()) && py < static_cast<int>(surf.get_height())) {
             surf.set_pixel_srgb(px, py, color);
         }
         x += x_inc;
